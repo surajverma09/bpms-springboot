@@ -1,5 +1,6 @@
 package com.suraj.bpms.project.dto.taskaction;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,8 +10,7 @@ import lombok.Setter;
 @Setter
 public class TaskActionReqDTO {
 
-    @Size(max = 200)
+    @NotBlank(message = "Comment is required")
+    @Size(max = 200, message = "Comment cannot exceed 200 characters")
     private String comment;
-
 }
-    

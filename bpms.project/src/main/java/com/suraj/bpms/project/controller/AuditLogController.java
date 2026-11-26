@@ -25,6 +25,18 @@ public class AuditLogController {
         return new ResponseEntity<>(new ApiResponse("Audit log created successfully"), HttpStatus.CREATED);
     }
 
+    @GetMapping("/process-instance/{processInstanceId}")
+    public List<AuditLogResponseDTO> getProcessInstanceTimeLine(@PathVariable Long processInstanceId){
+
+        return auditLogService.getProcessInstanceTimeline(processInstanceId);
+    }
+
+    @GetMapping("/role/{roleName}")
+    public List<AuditLogResponseDTO> getAuditLog(@PathVariable String roleName){
+
+        return auditLogService.getAuditLogByRoleName(roleName);
+    }
+    
     @GetMapping("/{id}")
     public AuditLogResponseDTO getAuditLogById(@PathVariable Long id){
         return auditLogService.getAuditLogById(id);

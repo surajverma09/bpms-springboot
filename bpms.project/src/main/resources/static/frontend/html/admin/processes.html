@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BPMS | Process Management</title>
+
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/processes.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BPMS</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="users.html" class="nav-link">User Management</a>
+            <a href="roles.html" class="nav-link">Role Management</a>
+            <a href="processes.html" class="nav-link active">Process Management</a>
+            <a href="process-instances.html" class="nav-link">Process Instances</a>
+            <a href="tasks.html" class="nav-link">Task Management</a>
+            <a href="audit-logs.html" class="nav-link">Audit Logs</a>
+        </nav>
+
+
+        <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content processes-content">
+
+        <header class="top-header">
+            <div>
+                <h2>Process Management</h2>
+                <p>Manage your organization's business processes.</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-icon">A</div>
+
+                <div>
+                    <h4 id="adminName">Administrator</h4>
+                    <span>ADMIN</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="process-stats">
+
+            <div class="process-stat-card">
+                <h3>Total Processes</h3>
+                <p id="totalProcesses">0</p>
+            </div>
+
+        </section>
+
+        <!-- Process Actions -->
+        <section class="process-actions">
+
+            <div>
+                <input
+                        type="text"
+                        id="searchProcess"
+                        placeholder="Search processes..."
+                >
+            </div>
+
+            <button id="addProcessButton">
+                + Create Process
+            </button>
+
+        </section>
+
+        <!-- Process Table -->
+        <section class="process-table-section">
+
+            <h3>All Process Definitions</h3>
+
+            <p id="processMessage" role="status"></p>
+
+            <div class="process-table-container">
+
+                <table class="process-table">
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Process Name</th>
+                        <th>Description</th>
+                        <th>Version</th>
+                        <th>Created By</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="processTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Create Process Modal -->
+<div id="processModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Create New Process</h2>
+
+        <form id="processForm">
+
+            <label for="processName">Process Name</label>
+            <input
+                    type="text"
+                    id="processName"
+                    maxlength="150"
+                    required
+            >
+
+            <label for="processDescription">Description</label>
+            <textarea
+                    id="processDescription"
+                    maxlength="500"
+                    rows="5"
+                    required
+            ></textarea>
+
+            <div class="modal-actions">
+
+                <button type="submit" id="saveProcessButton">
+                    Create Process
+                </button>
+
+                <button type="button" id="cancelProcessButton">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="../../js/processes.js"></script>
+
+</body>
+</html>

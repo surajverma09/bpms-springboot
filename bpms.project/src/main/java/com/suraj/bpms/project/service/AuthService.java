@@ -1,7 +1,11 @@
 package com.suraj.bpms.project.service;
 
 import com.suraj.bpms.project.dto.user.UserLoginResponseDTO;
+import com.suraj.bpms.project.entity.User;
+import com.suraj.bpms.project.exception.UserNotFoundException;
+import com.suraj.bpms.project.repository.UserRepository;
 import lombok.AllArgsConstructor;
+import org.apache.catalina.Role;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -15,6 +19,8 @@ public class AuthService {
 
     private final JwtService jwtService;
 
+    private final UserRepository userRepository;
+
     public UserLoginResponseDTO authenticate(String email, String password){
 
         UsernamePasswordAuthenticationToken token = new
@@ -22,11 +28,20 @@ public class AuthService {
 
         Authentication result = authenticationManager.authenticate(token);
 
+        User user = userRepository.findByEmailAndIsDeletedFalse(email)
+                .orElseThrow(()-> new UserNotFoundException("User not found"));
+
+        String jwtToken = jwtService.generateToken(result.getName());
+
+        String role = user.getRole().getName();
+
         return new UserLoginResponseDTO(
-                jwtService.generateToken(result.getName()),
+                jwtToken,
                 "Bearer",
                 jwtService.getExpirationSeconds(),
-                result.getName()
+                user.getEmail(),
+                user.getName(),
+                role
         );
     }
 }

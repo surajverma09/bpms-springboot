@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task Details | BPMS</title>
+
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/task-detail.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BPMS</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+
+            <a href="users.html" class="nav-link">User Management</a>
+
+            <a href="roles.html" class="nav-link">Role Management</a>
+
+            <a href="processes.html" class="nav-link">Process Management</a>
+
+            <a href="process-instances.html" class="nav-link">Process Instances</a>
+
+            <a href="tasks.html" class="nav-link active">Task Management</a>
+
+            <a href="audit-logs.html" class="nav-link">Audit Logs</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div>
+                <h1>Task Details</h1>
+                <p>View complete information about this workflow task.</p>
+            </div>
+
+            <div class="task-header-actions">
+
+                <button id="backButton" class="back-button">
+                    ← Back to Tasks
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Basic Information -->
+        <section class="detail-card">
+
+            <h2>Basic Information</h2>
+
+            <div class="task-info-grid">
+
+                <div class="detail-item">
+                    <label>Task ID</label>
+                    <p id="taskId">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Process Instance ID</label>
+                    <p id="processInstanceId">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Process Step</label>
+                    <p id="processStepName">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Assigned To</label>
+                    <p id="assignedTo">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Current Status</label>
+                    <p id="taskStatus">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Created At</label>
+                    <p id="createdAt">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Completed At</label>
+                    <p id="completedAt">Loading...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Action History -->
+        <section class="detail-card action-history-card">
+
+            <div class="action-history-header">
+                <div>
+                    <h2>Action History</h2>
+                    <p>Track approval and rejection activities for this task.</p>
+                </div>
+            </div>
+
+            <p id="actionHistoryMessage"></p>
+
+            <div id="actionHistoryTimeline" class="action-history-timeline">
+                <!-- Action history will be loaded dynamically -->
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/task-detail.js"></script>
+
+</body>
+</html>

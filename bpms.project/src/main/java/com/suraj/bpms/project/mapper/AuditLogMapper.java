@@ -14,6 +14,7 @@ public class AuditLogMapper {
         return new AuditLogResponseDTO(
                 auditLog.getId(),
                 auditLog.getUser().getId(),
+                auditLog.getUser().getRole().getName(),
                 auditLog.getAction(),
                 auditLog.getEntityType(),
                 auditLog.getEntityId(),

@@ -1,5 +1,12 @@
 package com.suraj.bpms.project.config;
 
+
+import org.springframework.security.config.Customizer;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 import com.suraj.bpms.project.security.JwtAuthenticationFilter;
 import com.suraj.bpms.project.service.CustomUserDetailsService;
 import jakarta.servlet.http.HttpServletResponse;
@@ -31,7 +38,8 @@ public class SecurityConfig {
                                                    DaoAuthenticationProvider authenticationProvider,
                                                    JwtAuthenticationFilter jwtFilter)
             throws Exception{
-        http.csrf(
+        http.cors(Customizer.withDefaults())
+                .csrf(
                 csrf -> csrf.disable())
 
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
@@ -66,7 +74,7 @@ public class SecurityConfig {
 
                         .requestMatchers(HttpMethod.POST,
                                 "/api/registration",
-                                "/api/registration/verify-otp").permitAll()
+                                "/api/registration/verify-otp", "/login.css", "/login.html", "/login.js").permitAll()
 
                         .requestMatchers("/api/users", "/api/users/**").hasRole("ADMIN")
 
@@ -88,7 +96,7 @@ public class SecurityConfig {
                                 "/api/process-step/**").hasAnyRole("ADMIN", "MANAGER", "HR", "FINANCE")
 
                         .requestMatchers(HttpMethod.POST, "/api/process-step",
-                                "/api/process-step/**").hasAnyRole("ADMIN", "MANAGER")
+                                "/api/process-step/**").hasAnyRole("ADMIN")
 
                         .requestMatchers("/api/audit-log", "/api/audit-log/**")
                         .hasRole("ADMIN")
@@ -96,7 +104,12 @@ public class SecurityConfig {
                         .requestMatchers("/api/users" , "/api/users/**")
                         .hasRole("ADMIN")
 
+                        .requestMatchers(HttpMethod.GET, "/api/task", "/api/task/**")
+                        .hasAnyRole("ADMIN", "MANAGER", "HR", "FINANCE", "EMPLOYEE")
 
+                        .requestMatchers(HttpMethod.PATCH, "/api/task/**")
+                        .hasAnyRole("ADMIN", "MANAGER", "HR", "FINANCE", "EMPLOYEE")
+                        
                         .anyRequest().authenticated());
 
         return http.build();
@@ -117,5 +130,37 @@ public class SecurityConfig {
 
         provider.setPasswordEncoder(passwordEncoder);
         return provider;
+    }
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        // Allow our frontend
+        configuration.setAllowedOrigins(
+                List.of("http://localhost:63342")
+        );
+
+        // Allowed HTTP methods
+        configuration.setAllowedMethods(
+                List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
+        );
+
+        // Allowed request headers
+        configuration.setAllowedHeaders(
+                List.of("*")
+        );
+
+        configuration.setAllowCredentials(false);
+
+        // Cache preflight response
+        configuration.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+
+        return source;
     }
 }

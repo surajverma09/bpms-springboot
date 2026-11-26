@@ -30,6 +30,12 @@ public class ProcessStepController {
         return processStepService.getProcessStepById(id);
     }
 
+    @GetMapping("/process-definition/{processDefinitionId}")
+    public List<ProcessStepResponseDTO> getProcessStepsByProcessDefinitionId(@PathVariable Long processDefinitionId){
+
+        return processStepService.getProcessStepsByProcessDefinitionId(processDefinitionId);
+    }
+
     @PostMapping("/{processDefinitionId}/{roleId}")
     public ResponseEntity<ApiResponse> createProcessStep(
                                          @PathVariable Long processDefinitionId,

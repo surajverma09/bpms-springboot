@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPMS | Login</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+<main class="login-container">
+
+    <!-- Left Section -->
+    <section class="welcome-section">
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BPMS</span>
+        </div>
+
+        <div class="welcome-content">
+            <p class="eyebrow">BUSINESS PROCESS MANAGEMENT</p>
+            <h1>Manage your work.<br>Empower your business.</h1>
+            <p class="welcome-description">
+                A smarter way to manage workflows,
+                streamline operations and improve productivity.
+            </p>
+        </div>
+
+        <div class="welcome-footer">
+            Business Process Management System
+        </div>
+    </section>
+
+    <!-- Right Section -->
+    <section class="form-section">
+
+        <div class="login-card">
+
+            <div class="mobile-brand">
+                <div class="brand-icon">B</div>
+                <span>BPMS</span>
+            </div>
+
+            <h2>Welcome back</h2>
+            <p class="subtitle">Please enter your credentials to sign in.</p>
+
+            <form id="loginForm" novalidate>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                            type="email"
+                            id="email"
+                            placeholder="name@company.com"
+                            autocomplete="username"
+                            required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                        >
+
+                        <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Show password"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div id="errorMessage" class="error-message"
+                     role="alert"></div>
+
+                <button type="submit" id="loginButton">
+                    Sign in
+                </button>
+
+            </form>
+
+            <p class="security-note">
+                Secure access to your business workspace.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="../js/login.js"></script>
+</body>
+</html>

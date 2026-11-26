@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BPMS | Process Details</title>
+
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/process-detail.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BPMS</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="users.html" class="nav-link">User Management</a>
+            <a href="roles.html" class="nav-link">Role Management</a>
+            <a href="processes.html" class="nav-link active">Process Management</a>
+            <a href="process-instances.html" class="nav-link">Process Instances</a>
+            <a href="tasks.html" class="nav-link">Task Management</a>
+            <a href="audit-logs.html" class="nav-link">Audit Logs</a>
+        </nav>
+
+
+        <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h2>Process Details</h2>
+                <p>View complete business process information.</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-icon">A</div>
+                <div>
+                    <h4 id="adminName">Administrator</h4>
+                    <span>ADMIN</span>
+                </div>
+            </div>
+        </header>
+
+        <button id="backButton" class="back-button">
+            ← Back to Processes
+        </button>
+
+        <section class="details-card">
+
+            <h3 id="processName">Loading...</h3>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Process ID</label>
+                    <p id="processId">-</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Version</label>
+                    <p id="processVersion">-</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Created By</label>
+                    <p id="createdBy">-</p>
+                </div>
+
+                <div class="detail-item full-width">
+                    <label>Description</label>
+                    <p id="processDescription">-</p>
+                </div>
+
+            </div>
+
+            <p id="detailsMessage" role="status"></p>
+
+        </section>
+
+
+        <!-- Process Steps Section -->
+        <section class="steps-card">
+
+            <div class="steps-header">
+                <div>
+                    <h3>Process Steps</h3>
+                    <p>Configure the execution sequence of this process.</p>
+                </div>
+
+                <button id="addProcessStepButton">
+                    + Add Process Step
+                </button>
+            </div>
+
+            <p id="processStepsMessage" role="status"></p>
+
+            <div class="steps-table-container">
+
+                <table class="steps-table">
+
+                    <thead>
+                    <tr>
+                        <th>Step Order</th>
+                        <th>Step Name</th>
+                        <th>Assigned Role</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="processStepsBody">
+                    <!-- Steps will load dynamically -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Add Process Step Modal -->
+<div id="stepModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Add Process Step</h2>
+
+        <form id="stepForm">
+
+            <label for="stepName">Step Name</label>
+            <input
+                    type="text"
+                    id="stepName"
+                    maxlength="100"
+                    required
+                    placeholder="Enter step name"
+            >
+
+            <label for="assignedRole">Assigned Role</label>
+            <select id="assignedRole" required>
+                <option value="">Select Role</option>
+            </select>
+
+            <label for="stepOrder">Step Order</label>
+            <input
+                    type="number"
+                    id="stepOrder"
+                    min="1"
+                    required
+                    placeholder="Enter step order"
+            >
+
+            <div class="modal-actions">
+
+                <button type="submit" id="saveProcessStepButton">
+                    Add Step
+                </button>
+
+                <button type="button" id="cancelStepButton">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<div id="toastNotification" class="toast-notification">
+    <span id="toastMessage"></span>
+</div>
+
+<script src="../../js/process-detail.js"></script>
+
+</body>
+</html>

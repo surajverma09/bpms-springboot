@@ -15,4 +15,8 @@ public class UserLoginResponseDTO {
     private Long expiresIn;
 
     private String email;
+
+    private String name;
+
+    private String role;
 }

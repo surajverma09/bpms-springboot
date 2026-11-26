@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPMS | Role Management</title>
+
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/roles.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BPMS</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="users.html" class="nav-link">User Management</a>
+            <a href="roles.html" class="nav-link active">Role Management</a>
+            <a href="processes.html" class="nav-link">Process Management</a>
+            <a href="process-instances.html" class="nav-link">Process Instances</a>
+            <a href="tasks.html" class="nav-link">Task Management</a>
+            <a href="audit-logs.html" class="nav-link">Audit Logs</a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content roles-content">
+
+        <header class="top-header">
+            <div>
+                <h2>Role Management</h2>
+                <p>View organizational roles and their assigned users.</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-icon">A</div>
+                <div>
+                    <h4 id="adminName">Administrator</h4>
+                    <span>ADMIN</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="role-stats">
+            <div class="role-stat-card">
+                <h3>Total Roles</h3>
+                <p id="totalRoles">0</p>
+            </div>
+
+            <div class="role-stat-card">
+                <h3>Total Assigned Users</h3>
+                <p id="totalAssignedUsers">0</p>
+            </div>
+        </section>
+
+        <!-- Roles Table -->
+        <section class="roles-section">
+
+            <h3>All Roles</h3>
+
+            <p id="roleMessage" role="status"></p>
+
+            <div class="roles-table-container">
+
+                <table class="roles-table">
+                    <thead>
+                    <tr>
+                        <th>Role ID</th>
+                        <th>Role Name</th>
+                        <th>Assigned Users</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="roleTableBody">
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/roles.js"></script>
+
+</body>
+</html>

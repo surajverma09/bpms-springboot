@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Process Instance Details | BPMS</title>
+
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/process-instance-detail.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BPMS</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="users.html" class="nav-link">
+                User Management
+            </a>
+
+            <a href="roles.html" class="nav-link">
+                Role Management
+            </a>
+
+            <a href="processes.html" class="nav-link">
+                Process Management
+            </a>
+
+            <a href="process-instances.html" class="nav-link active">
+                Process Instances
+            </a>
+
+            <a href="tasks.html" class="nav-link">Task Management</a>
+
+            <a href="audit-logs.html" class="nav-link">
+                Audit Logs
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="detail-header">
+
+            <div>
+                <h1>Process Instance Details</h1>
+                <p>View complete information about this process instance.</p>
+            </div>
+
+            <button id="backButton" class="back-button">
+                ← Back to Instances
+            </button>
+
+        </header>
+
+        <p id="detailsMessage">
+            Loading process instance details...
+        </p>
+
+        <div class="instance-details-container">
+
+            <!-- 1. Basic Information -->
+            <section class="detail-card">
+
+                <h2>Basic Information</h2>
+
+                <div class="details-grid">
+
+                    <div class="detail-item">
+                        <label>Instance ID</label>
+                        <p id="instanceId">—</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Process Name</label>
+                        <p id="processName">—</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Process Definition ID</label>
+                        <p id="processDefinitionId">—</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Process Version</label>
+                        <p id="processVersion">—</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Started By</label>
+                        <p id="startedBy">—</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Current Status</label>
+                        <p>
+                            <span id="instanceStatus" class="detail-status">
+                                —
+                            </span>
+                        </p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Created At</label>
+                        <p id="createdAt">—</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Last Updated</label>
+                        <p id="updatedAt">—</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- 2. Request Data -->
+            <section class="detail-card">
+
+                <div class="request-data-header">
+
+                    <h2>Request Data</h2>
+
+                    <button
+                            id="instanceCopyJsonButton"
+                            class="copy-json-button">
+                        Copy JSON
+                    </button>
+
+                </div>
+
+                <div class="request-data">
+                    <pre id="instanceRequestData">No request data available.</pre>
+                </div>
+
+            </section>
+
+            <!-- 3. Activity Timeline -->
+            <section class="detail-card activity-card">
+
+                <div class="activity-header">
+
+                    <div>
+                        <h2>Activity Timeline</h2>
+                        <p>
+                            Track all activities performed during this process.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div
+                        id="instanceActivityMessage"
+                        role="status">
+                    Loading activity history...
+                </div>
+
+                <div
+                        id="instanceActivityTimeline"
+                        class="activity-timeline">
+
+                    <!-- Activity events will be loaded dynamically -->
+
+                </div>
+
+            </section>
+
+        </div>
+        <!-- Page Footer -->
+        <footer class="page-footer">
+
+            <div class="footer-left">
+                <span class="footer-brand">BPMS</span>
+                <span class="footer-description">
+            Business Process Management System
+        </span>
+            </div>
+
+            <div class="footer-right">
+                © 2026 BPMS. All rights reserved.
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+<div id="toastNotification" class="toast-notification">
+    <span id="toastMessage"></span>
+</div>
+
+<script src="../../js/process-instance-detail.js"></script>
+
+</body>
+</html>

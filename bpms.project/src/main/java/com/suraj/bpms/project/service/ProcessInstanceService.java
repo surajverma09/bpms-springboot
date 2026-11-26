@@ -1,5 +1,6 @@
 package com.suraj.bpms.project.service;
 
+import com.suraj.bpms.project.dto.auditlog.AuditLogCreateDTO;
 import com.suraj.bpms.project.dto.processinstance.ProcessInstanceCreateDTO;
 import com.suraj.bpms.project.dto.processinstance.ProcessInstanceResponseDTO;
 import com.suraj.bpms.project.entity.*;
@@ -22,7 +23,7 @@ public class ProcessInstanceService {
     private final ProcessStepRepository processStepRepository;
     private final ProcessInstanceMapper processInstanceMapper;
     private final TaskRepository taskRepository;
-
+    private final AuditLogService auditLogService;
 
     public List<ProcessInstanceResponseDTO> getAllProcessInstances(String authenticatedEmail) {
 
@@ -127,8 +128,47 @@ public class ProcessInstanceService {
         task.setProcessInstance(savedProcessInstance);
         task.setProcessStep(processDefinitionStep);
         task.setAssignedToUser(selectedUser);
+
         task.setStatus("PENDING");
-        taskRepository.save(task);
+        Task savedTask = taskRepository.save(task);
+
+        recordAuditLog(
+                user.getId(),
+                "PROCESS_INSTANCE_STARTED",
+                "PROCESS_INSTANCE",
+                savedProcessInstance.getId(),
+                "Process " + processDefinition.getName() +
+                        " was started by " + user.getName()
+        );
+
+
+        recordAuditLog(
+                user.getId(),
+                "TASK_ASSIGNED",
+                "TASK",
+                savedTask.getId(),
+                "Initial task #" + savedTask.getId()
+                + " assigned to " + selectedUser.getName()
+         );
         return processInstanceMapper.toProcessInstanceResponse(savedProcessInstance);
+    }
+
+
+    private void recordAuditLog(
+            Long userId,
+            String action,
+            String entityType,
+            Long entityId,
+            String details){
+
+        AuditLogCreateDTO createDto = new AuditLogCreateDTO();
+        createDto.setUserId(userId);
+        createDto.setAction(action);
+        createDto.setEntityType(entityType);
+        createDto.setEntityId(entityId);
+        createDto.setDetails(details);
+
+        auditLogService.createAuditLog(createDto);
+
     }
 }

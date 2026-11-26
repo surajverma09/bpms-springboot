@@ -18,4 +18,5 @@ public class NotificationResponseDTO {
     private String message;
     private Boolean isRead;
     private Timestamp createdAt;
+    private String notificationType;
 }

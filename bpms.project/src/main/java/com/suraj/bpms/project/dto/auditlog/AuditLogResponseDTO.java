@@ -14,9 +14,11 @@ public class AuditLogResponseDTO {
 
     private Long id;
     private Long userId;
+    private String userRole;
     private String action;
     private String entityType;
     private Long entityId;
     private String details  ;
     private Timestamp createdAt;
+
 }

@@ -63,4 +63,16 @@ public class TaskActionService {
         return taskActionMapper.toTaskActionResponseDTO(savedTaskAction);
     }
 
+
+    public List<TaskActionResponseDTO> getTaskActionByTaskId(Long taskId){
+
+        taskRepository.findById(taskId).orElseThrow(()->
+                new TaskNotFoundException("Task is not found with this id : " + taskId));
+
+
+        return taskActionRepository.findByTask_IdOrderByCreatedAtDesc(taskId)
+                .stream()
+                .map(TaskActionMapper -> taskActionMapper.toTaskActionResponseDTO(TaskActionMapper))
+                .toList();
+    }
 }

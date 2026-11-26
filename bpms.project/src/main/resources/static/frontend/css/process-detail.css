@@ -1,0 +1,292 @@
+
+/* Process Details Page */
+
+.back-button {
+    background: white;
+    color: #1c4f85;
+    border: 1px solid #dce5ef;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.back-button:hover {
+    background: #eff6ff;
+}
+
+.details-card {
+    background: white;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    padding: 28px;
+    max-width: 1000px;
+}
+
+.details-card h3 {
+    font-size: 22px;
+    color: #1e293b;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.detail-item label {
+    display: block;
+    color: #8792a2;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.detail-item p {
+    color: #263445;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.detail-item.full-width {
+    grid-column: 1 / -1;
+}
+
+#detailsMessage {
+    margin-top: 20px;
+    color: #dc2626;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-item.full-width {
+        grid-column: auto;
+    }
+
+    .details-card {
+        padding: 20px;
+    }
+}
+
+/* Process Steps Section */
+
+.steps-card {
+    background: white;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    padding: 28px;
+    max-width: 1000px;
+    margin-top: 25px;
+}
+
+.steps-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.steps-header h3 {
+    font-size: 20px;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.steps-header p {
+    color: #8792a2;
+    font-size: 13px;
+}
+
+#addProcessStepButton {
+    background: #1c4f85;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+#addProcessStepButton:hover {
+    background: #163d68;
+}
+
+.steps-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.steps-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+.steps-table th,
+.steps-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e8edf3;
+    font-size: 14px;
+}
+
+.steps-table th {
+    background: #f7f9fc;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.steps-table td {
+    color: #263445;
+}
+
+#processStepsMessage {
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #64748b;
+}
+
+/* Add Process Step Modal */
+
+#stepModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#stepModal .modal-content {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 28px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+#stepModal h2 {
+    color: #1e293b;
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+#stepForm label {
+    display: block;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+#stepForm input,
+#stepForm select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dce5ef;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    outline: none;
+}
+
+#stepForm input:focus,
+#stepForm select:focus {
+    border-color: #1c4f85;
+}
+
+#stepForm .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+#saveProcessStepButton,
+#cancelStepButton {
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    border: none;
+}
+
+#saveProcessStepButton {
+    background: #1c4f85;
+    color: white;
+}
+
+#cancelStepButton {
+    background: #e8edf3;
+    color: #334155;
+}
+
+@media (max-width: 650px) {
+    .steps-card {
+        padding: 20px;
+    }
+
+    .steps-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #stepModal .modal-content {
+        padding: 22px;
+    }
+}
+
+/* Toast Notification */
+
+/* Toast Notification */
+
+
+/* Toast Notification */
+
+.toast-notification {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #ffffff;
+    color: #1e293b;
+    padding: 14px 22px;
+    border: 1px solid #dce5ef;
+    border-left: 4px solid #1c4f85;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s ease;
+    z-index: 2000;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.toast-notification.success {
+    border-left-color: #1c4f85;
+}
+
+.toast-notification.error {
+    border-left-color: #dc2626;
+}

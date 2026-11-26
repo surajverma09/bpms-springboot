@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Audit Log Management | BPMS</title>
+
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/audit-logs.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BPMS</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+
+            <a href="users.html" class="nav-link">User Management</a>
+
+            <a href="roles.html" class="nav-link">Role Management</a>
+
+            <a href="processes.html" class="nav-link">Process Management</a>
+
+            <a href="process-instances.html" class="nav-link">Process Instances</a>
+
+            <a href="tasks.html" class="nav-link">Task Management</a>
+
+            <a href="audit-logs.html" class="nav-link active">Audit Logs</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div>
+                <h1>Audit Logs</h1>
+                <p>Monitor and track system activities and events.</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-icon">A</div>
+
+                <div>
+                    <h4 id="adminName">Admin</h4>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Statistics -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <h3>Total Events</h3>
+                <p id="totalEvents">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>User Activities</h3>
+                <p id="userActivities">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Task Activities</h3>
+                <p id="taskActivities">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Process Activities</h3>
+                <p id="processActivities">0</p>
+            </div>
+
+        </section>
+
+        <!-- Toolbar -->
+        <section class="audit-toolbar">
+
+            <div class="search-box">
+                <input
+                        type="text"
+                        id="searchAudit"
+                        placeholder="Search by action, user ID or entity ID..."
+                >
+            </div>
+
+            <select id="entityFilter">
+                <option value="">All Entity Types</option>
+                <option value="USER">User</option>
+                <option value="TASK">Task</option>
+                <option value="PROCESS_INSTANCE">Process Instance</option>
+                <option value="PROCESS_DEFINITION">Process Definition</option>
+            </select>
+
+            <select id="roleFilter">
+                <option value="">All Roles</option>
+                <option value="ADMIN">Admin</option>
+                <option value="MANAGER">Manager</option>
+                <option value="HR">HR</option>
+                <option value="FINANCE">Finance</option>
+                <option value="EMPLOYEE">Employee</option>
+            </select>
+
+        </section>
+
+        <p id="auditMessage"></p>
+
+        <!-- Audit Logs Table -->
+        <section class="audit-table-container">
+
+            <table class="audit-table">
+
+                <thead>
+                <tr>
+                    <th>Log ID</th>
+                    <th>User ID</th>
+                    <th>Action</th>
+                    <th>Entity Type</th>
+                    <th>Entity ID</th>
+                    <th>Timestamp</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody id="auditTableBody">
+                <!-- Audit logs loaded dynamically -->
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/audit-logs.js"></script>
+
+</body>
+</html>

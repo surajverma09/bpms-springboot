@@ -35,4 +35,11 @@ public class TaskActionController {
         taskActionService.createTaskAction(userId, taskActionCreateDTO);
         return new ResponseEntity<>(new ApiResponse("Task action is created successfully"), HttpStatus.CREATED);
     }
+
+    @GetMapping("/task/{taskId}")
+    public List<TaskActionResponseDTO> getTaskAction(@PathVariable Long taskId){
+
+        return taskActionService.getTaskActionByTaskId(taskId);
+
+    }
 }

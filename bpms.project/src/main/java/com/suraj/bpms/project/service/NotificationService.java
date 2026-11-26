@@ -17,7 +17,7 @@ import com.suraj.bpms.project.repository.TaskRepository;
 import com.suraj.bpms.project.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestParam;
+
 
 import java.util.List;
 
@@ -32,16 +32,25 @@ public class NotificationService {
     private final NotificationMapper notificationMapper;
 
 
-    public List<NotificationResponseDTO> getAllNotification(Long userId){
-        return notificationRepository.findByUserIdOrderByCreatedAtDesc(userId)
+    public List<NotificationResponseDTO> getAllNotification(String authenticatedEmail){
+
+        User user = userRepository.findByEmailAndIsDeletedFalse(authenticatedEmail)
+                .orElseThrow(()->new UserNotFoundException("User not found with this email : " + authenticatedEmail));
+
+
+        return notificationRepository.findByUserIdOrderByCreatedAtDesc(user.getId())
                 .stream()
                 .map(notificationMapper::toNotificationResponseDTO)
                 .toList();
     }
 
 
-    public NotificationResponseDTO getNotificationById(Long id, Long userId){
-        Notification notification =  notificationRepository.findByIdAndUserId(id, userId)
+    public NotificationResponseDTO getNotificationById(Long id, String authenticatedEmail){
+
+        User user = userRepository.findByEmailAndIsDeletedFalse(authenticatedEmail)
+                .orElseThrow(()->new UserNotFoundException("User not found with this email : " + authenticatedEmail));
+
+        Notification notification =  notificationRepository.findByIdAndUserId(id, user.getId())
                 .orElseThrow(()-> new NotificationNotFoundException
                         ("Notification is not found with this id : "+ id));
 
@@ -49,9 +58,12 @@ public class NotificationService {
 
     }
 
-    public void updateNotificationRead(Long id, Long userId){
+    public void updateNotificationRead(Long id, String authenticatedEmail){
 
-        Notification notification = notificationRepository.findByIdAndUserId(id, userId)
+        User user = userRepository.findByEmailAndIsDeletedFalse(authenticatedEmail)
+                .orElseThrow(()->new UserNotFoundException("User not found with this email : " + authenticatedEmail));
+
+        Notification notification = notificationRepository.findByIdAndUserId(id, user.getId())
                 .orElseThrow(()-> new NotificationNotFoundException
                         ("Notification is not found with this id : "+ id));
 
@@ -87,16 +99,23 @@ public class NotificationService {
         return notificationMapper.toNotificationResponseDTO(savedNotification);
     }
 
-    public List<NotificationResponseDTO> getUnreadNotifications(Long userId){
-        return notificationRepository.findByUserIdAndIsReadFalseOrderByCreatedAtDesc(userId)
+    public List<NotificationResponseDTO> getUnreadNotifications(String authenticatedEmail){
+
+        User user = userRepository.findByEmailAndIsDeletedFalse(authenticatedEmail)
+                .orElseThrow(()->new UserNotFoundException("User not found with this email : " + authenticatedEmail));
+
+        return notificationRepository.findByUserIdAndIsReadFalseOrderByCreatedAtDesc(user.getId())
                 .stream()
                 .map(notificationMapper::toNotificationResponseDTO)
                 .toList();
     }
 
-    public Long countUnreadNotification(Long userId){
+    public Long countUnreadNotification(String authenticatedEmail){
 
-        return notificationRepository.countByUserIdAndIsReadFalse(userId);
+        User user = userRepository.findByEmailAndIsDeletedFalse(authenticatedEmail)
+                .orElseThrow(()->new UserNotFoundException("User not found with this email : " + authenticatedEmail));
+
+        return notificationRepository.countByUserIdAndIsReadFalse(user.getId());
     }
 
 }

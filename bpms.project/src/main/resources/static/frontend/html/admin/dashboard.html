@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BPMS | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BPMS</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link active">
+                Dashboard
+            </a>
+
+            <a href="users.html" class="nav-link">
+                User Management
+            </a>
+
+            <a href="roles.html" class="nav-link">
+                Role Management
+            </a>
+
+            <a href="processes.html" class="nav-link">
+                Process Management
+            </a>
+
+            <a href="process-instances.html" class="nav-link">
+                Process Instances
+            </a>
+
+            <a href="tasks.html" class="nav-link">Task Management</a>
+
+            <a href="audit-logs.html" class="nav-link">Audit Logs</a>
+
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p>Business Process Management System</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-icon">A</div>
+
+                <div>
+                    <h4 id="userName">Administrator</h4>
+                    <span>ADMIN</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <h2>Welcome back, <span id="welcomeName">Admin</span>!</h2>
+
+            <p>
+                Here's an overview of your business operations.
+            </p>
+
+        </section>
+
+
+        <!-- Overview Cards -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p id="totalUsers">--</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Processes</h3>
+                <p id="totalProcesses">--</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Running Instances</h3>
+                <p id="activeProcesses">--</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Tasks</h3>
+                <p id="pendingTasks">--</p>
+            </div>
+
+        </section>
+
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+
+            <h3>Quick Actions</h3>
+
+            <div class="action-buttons">
+
+                <button id="manageUsers">
+                    Manage Users
+                </button>
+
+                <button id="manageProcesses">
+                    Manage Processes
+                </button>
+
+                <button id="viewAuditLogs">
+                    View Audit Logs
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/dashboard.js"></script>
+
+</body>
+</html>

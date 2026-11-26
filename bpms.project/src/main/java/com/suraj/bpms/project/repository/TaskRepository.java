@@ -21,4 +21,6 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     List<Task> findAllByAssignedToUserId(Long userId);
 
     Optional<Task> findByIdAndAssignedToUserId(Long taskId, Long userId);
+
+    List<Task> findAllByProcessInstanceId(Long processInstanceId);
 }

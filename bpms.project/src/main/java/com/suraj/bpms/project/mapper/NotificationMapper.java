@@ -17,7 +17,8 @@ public class NotificationMapper {
                 notification.getTask()!= null ? notification.getTask().getId() : null,
                 notification.getMessage(),
                 notification.getIsRead(),
-                notification.getCreatedAt()
+                notification.getCreatedAt(),
+                notification.getNotificationType()
         );
     }
 

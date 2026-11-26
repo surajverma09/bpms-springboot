@@ -1,0 +1,101 @@
+
+/* Role Management Page */
+
+.roles-content {
+    padding: 30px 40px;
+}
+
+.role-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 250px));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.role-stat-card {
+    background: white;
+    padding: 22px;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+}
+
+.role-stat-card h3 {
+    color: #8792a2;
+    font-size: 13px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.role-stat-card p {
+    color: #1c4f85;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.roles-section h3 {
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: #263445;
+}
+
+.roles-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #e8edf3;
+    border-radius: 9px;
+}
+
+.roles-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+.roles-table th,
+.roles-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #e8edf3;
+    font-size: 14px;
+}
+
+.roles-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+.roles-table td {
+    color: #334155;
+}
+
+.role-name {
+    display: inline-block;
+    padding: 6px 11px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.user-count {
+    font-weight: 600;
+    color: #334155;
+}
+
+#roleMessage {
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .roles-content {
+        padding: 20px;
+    }
+
+    .role-stats {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPMS | Employee Dashboard</title>
+</head>
+<body>
+
+<h1>Welcome to BPMS</h1>
+
+<h2>Employee Dashboard</h2>
+
+<p id="userName"></p>
+<p id="userEmail"></p>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+    const token = sessionStorage.getItem("authToken");
+    const role = sessionStorage.getItem("userRole");
+
+    if (!token || role !== "EMPLOYEE") {
+        window.location.replace("../login.html");
+    }
+
+    document.getElementById("userName").textContent =
+        "Name: " + sessionStorage.getItem("userName");
+
+    document.getElementById("userEmail").textContent =
+        "Email: " + sessionStorage.getItem("userEmail");
+
+    function logout() {
+        sessionStorage.clear();
+        window.location.replace("../login.html");
+    }
+</script>
+
+</body>
+</html>
