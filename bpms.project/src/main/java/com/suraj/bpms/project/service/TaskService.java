@@ -32,6 +32,7 @@ public class TaskService {
     private static final String PROCESS_REJECTED = "PROCESS_INSTANCE_REJECTED";
     private static final String PROCESS_COMPLETED = "PROCESS_INSTANCE_COMPLETED"  ;
 
+    @Transactional
     public List<TaskResponseDTO> getAllTask(String authenticatedEmail){
 
         User user = userRepository.findByEmailAndIsDeletedFalse(authenticatedEmail)
@@ -50,6 +51,7 @@ public class TaskService {
     }
 
 
+    @Transactional
     public TaskResponseDTO getTaskById(Long id, String authenticatedEmail){
 
         User user = userRepository.findByEmailAndIsDeletedFalse(authenticatedEmail)
@@ -70,6 +72,7 @@ public class TaskService {
         }
     }
 
+    @Transactional
     private void recordTaskAction(Task task, Long userId, TaskActionType actionType, String comment){
 
         User user = userRepository.findByIdAndIsDeletedFalse(userId)
@@ -85,6 +88,7 @@ public class TaskService {
     }
 
 
+    @Transactional
     private void recordAuditLog(
             Long userId,
             String action,
@@ -109,6 +113,10 @@ public class TaskService {
 
         if(typeAction == null){
             throw new InvalidTaskActionException("Task action can't be null");
+        }
+
+        if(comment.isEmpty()){
+            throw new IllegalArgumentException("Comment can't be empty");
         }
 
         Task task = taskRepository.findByIdForUpdate(taskId)

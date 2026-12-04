@@ -13,6 +13,7 @@ import com.suraj.bpms.project.repository.TaskActionRepository;
 import com.suraj.bpms.project.repository.TaskRepository;
 import com.suraj.bpms.project.repository.UserRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -64,15 +65,31 @@ public class TaskActionService {
     }
 
 
-    public List<TaskActionResponseDTO> getTaskActionByTaskId(Long taskId){
+    public List<TaskActionResponseDTO> getTaskActionByTaskId(Long taskId, String email){
 
-        taskRepository.findById(taskId).orElseThrow(()->
-                new TaskNotFoundException("Task is not found with this id : " + taskId));
+        User user = userRepository.findByEmailAndIsDeletedFalse(email)
+                        .orElseThrow(()-> new UserNotFoundException("User not found"));
+
+        Task task;
+
+        if("ADMIN".equals(user.getRole().getName())){
 
 
-        return taskActionRepository.findByTask_IdOrderByCreatedAtDesc(taskId)
+            task = taskRepository.findById(taskId).orElseThrow(
+                    ()-> new TaskNotFoundException("Task not found with this id : " + taskId)
+            );
+        }
+
+        else {
+
+            task = taskRepository.findByIdAndAssignedToUserId(taskId, user.getId()).orElseThrow(
+                    ()-> new TaskNotFoundException("Task not found with this id : " + taskId)
+            );
+        }
+
+        return taskActionRepository.findByTask_IdOrderByCreatedAtDesc(task.getId())
                 .stream()
-                .map(TaskActionMapper -> taskActionMapper.toTaskActionResponseDTO(TaskActionMapper))
+                .map(taskActionMapper::toTaskActionResponseDTO)
                 .toList();
     }
 }

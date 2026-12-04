@@ -32,7 +32,7 @@ public class SecurityConfig {
     }
 
 
-    
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                    DaoAuthenticationProvider authenticationProvider,
@@ -40,7 +40,7 @@ public class SecurityConfig {
             throws Exception{
         http.cors(Customizer.withDefaults())
                 .csrf(
-                csrf -> csrf.disable())
+                        csrf -> csrf.disable())
 
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
 
@@ -70,7 +70,7 @@ public class SecurityConfig {
 
 
                 .authorizeHttpRequests(auth ->auth.requestMatchers
-                        ("/api/auth/**").permitAll()
+                                ("/api/auth/**").permitAll()
 
                         .requestMatchers(HttpMethod.POST,
                                 "/api/registration",
@@ -113,7 +113,12 @@ public class SecurityConfig {
 
                         .requestMatchers(HttpMethod.PATCH, "/api/task/**")
                         .hasAnyRole("ADMIN", "MANAGER", "HR", "FINANCE", "EMPLOYEE")
-                        
+
+                        .requestMatchers("/api/task-action/task/**").
+                        hasAnyRole("MANAGER", "ADMIN", "EMPLOYEE", "HR", "FINANCE")
+
+                        .requestMatchers("/api/task-action/**").denyAll()
+
                         .anyRequest().authenticated());
 
         return http.build();
@@ -128,8 +133,8 @@ public class SecurityConfig {
 
     @Bean
     public DaoAuthenticationProvider authenticationProvider(
-                                                            CustomUserDetailsService userDetailsService,
-                                                            PasswordEncoder passwordEncoder){
+            CustomUserDetailsService userDetailsService,
+            PasswordEncoder passwordEncoder){
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
 
         provider.setPasswordEncoder(passwordEncoder);
