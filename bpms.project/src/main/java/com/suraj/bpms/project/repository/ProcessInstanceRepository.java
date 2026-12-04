@@ -35,4 +35,7 @@ public interface ProcessInstanceRepository extends JpaRepository<ProcessInstance
        )
     """)
     List<ProcessInstance> findAllVisibleToUser(@Param("userId") Long userId);
+
+
+    boolean existsByProcessDefinitionId(long processDefinitionId);
 }

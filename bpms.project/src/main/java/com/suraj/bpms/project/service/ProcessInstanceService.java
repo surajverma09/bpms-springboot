@@ -25,6 +25,7 @@ public class ProcessInstanceService {
     private final TaskRepository taskRepository;
     private final AuditLogService auditLogService;
 
+    @Transactional(readOnly = true)
     public List<ProcessInstanceResponseDTO> getAllProcessInstances(String authenticatedEmail) {
 
         User user = userRepository.findByEmailAndIsDeletedFalse(authenticatedEmail)
@@ -45,6 +46,7 @@ public class ProcessInstanceService {
     }
 
 
+    @Transactional(readOnly = true)
     public ProcessInstanceResponseDTO getProcessInstanceById(Long id, String authenticatedEmail) {
 
         User user = userRepository.findByEmailAndIsDeletedFalse(authenticatedEmail)
@@ -75,18 +77,17 @@ public class ProcessInstanceService {
         User user = userRepository.findByEmailAndIsDeletedFalse(authenticatedEmail)
                 .orElseThrow(() -> new UserNotFoundException("User is not found with this email : " + authenticatedEmail));
 
-//        Long userId = user.getId();
 
-        ProcessDefinition processDefinition = processDefinitionRepository.findById(processDefinitionId)
+        
+        ProcessDefinition processDefinition = processDefinitionRepository.findByIdForUpdate(processDefinitionId)
                 .orElseThrow(()-> new ProcessDefinitionNotFoundException
                         ("Process Definition is not found with this id : "+ processDefinitionId));
+
 
         ProcessStep processDefinitionStep = processStepRepository
                 .findFirstByProcessDefinitionIdOrderByStepOrderAsc(processDefinitionId)
                 .orElseThrow(()-> new ProcessDefinitionHasNoStepException("Process definition has no step"));
 
-
-//        Role role = processDefinitionStep.getAssignedRole();
 
         List<User> eligibleUsers = userRepository.findAllByRoleAndIsDeletedIsFalse(
                 processDefinitionStep.getAssignedRole()

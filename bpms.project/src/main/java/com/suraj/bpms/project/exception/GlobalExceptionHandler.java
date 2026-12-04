@@ -123,4 +123,11 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(ProcessDefinitionLockedException.class)
+    public ResponseEntity<String> handleProcessDefinitionLockedException(
+            ProcessDefinitionLockedException ex
+    ){
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+    }
+
 }
