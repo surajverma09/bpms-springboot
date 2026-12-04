@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Workflows | BPMS</title>
+
+    <link rel="stylesheet" href="../../css/admin/admin/dashboard.css">
+    <link rel="stylesheet" href="../../css/admin/finance/process-instances.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BPMS</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                My Tasks
+            </a>
+
+            <a href="process-instances.html" class="nav-link active">
+                My Workflows
+            </a>
+
+            <a href="profile.html" class="nav-link">
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div>
+                <h1>My Workflows</h1>
+                <p>Monitor and track your accessible workflow executions.</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-icon">F</div>
+
+                <div>
+                    <h4 id="managerName">Finance</h4>
+                    <span>FINANCE</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Statistics -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <h3>Total Instances</h3>
+                <p id="totalInstances">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>In Progress</h3>
+                <p id="inProgressInstances">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p id="completedInstances">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p id="pendingInstances">0</p>
+            </div>
+
+        </section>
+
+        <!-- Toolbar -->
+        <section class="instance-toolbar">
+
+            <div class="search-box">
+                <input
+                        type="text"
+                        id="searchInstance"
+                        placeholder="Search by process name or instance ID..."
+                >
+            </div>
+
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="PENDING">Pending</option>
+                <option value="RUNNING">Running</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="REJECTED">Rejected</option>
+            </select>
+
+            <button id="startProcessButton">
+                + Start New Process
+            </button>
+
+        </section>
+
+        <p id="instanceMessage"></p>
+
+        <!-- Instances Table -->
+        <section class="instances-table-container">
+
+            <table class="instances-table">
+
+                <thead>
+                <tr>
+                    <th>Instance ID</th>
+                    <th>Process Name</th>
+                    <th>Initiated By</th>
+                    <th>Created Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody id="instanceTableBody">
+                <!-- Loaded dynamically -->
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Start New Process Modal -->
+<div id="startProcessModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Start New Process</h2>
+
+        <form id="startProcessForm">
+
+            <label for="processDefinition">
+                Process Definition
+            </label>
+
+            <select id="processDefinition" required>
+                <option value="">Select a process</option>
+            </select>
+
+            <label for="requestData">
+                Request Data (Optional)
+            </label>
+
+            <textarea
+                    id="requestData"
+                    rows="8"
+                    placeholder='Enter valid JSON, for example:
+{
+    "employeeName": "John",
+    "department": "IT"
+}'
+            ></textarea>
+
+            <p id="formMessage"></p>
+
+            <div class="modal-actions">
+
+                <button type="submit" id="submitProcessButton">
+                    Start Process
+                </button>
+
+                <button type="button" id="cancelProcessButton">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="../../js/finance/process-instances.js"></script>
+
+</body>
+</html>

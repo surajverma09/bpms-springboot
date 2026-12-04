@@ -37,6 +37,12 @@ async function fetchData(endpoint) {
         }
     );
 
+    if (response.status === 401) {
+        sessionStorage.clear();
+        window.location.replace("../login.html");
+        throw new Error("Session expired. Please log in again.");
+    }
+
     if (!response.ok) {
         throw new Error(
             `Failed to fetch ${endpoint}: ${response.status}`
@@ -91,6 +97,26 @@ async function loadDashboardStats() {
     }
 }
 
+document.getElementById("manageUsers")
+    .addEventListener("click", function () {
+
+        window.location.href = "users.html";
+
+    });
+
+document.getElementById("manageProcesses")
+    .addEventListener("click", function () {
+
+        window.location.href = "processes.html";
+
+    });
+
+document.getElementById("viewAuditLogs")
+    .addEventListener("click", function () {
+
+        window.location.href = "audit-logs.html";
+
+    });
 
 // Logout
 document.getElementById("logoutButton").addEventListener("click", () => {

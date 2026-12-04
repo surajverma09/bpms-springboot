@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | BPMS</title>
+
+    <link rel="stylesheet" href="../../css/admin/admin/dashboard.css">
+    <link rel="stylesheet" href="../../css/admin/hr/profile.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BPMS</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                My Tasks
+            </a>
+
+            <a href="process-instances.html" class="nav-link">
+                My Workflows
+            </a>
+
+            <a href="profile.html" class="nav-link active">
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="profile-header">
+            <div>
+                <h1>My Profile</h1>
+                <p>Manage your personal information and account security.</p>
+            </div>
+        </header>
+
+        <!-- Profile Content -->
+        <div class="profile-container">
+
+            <!-- Profile Overview -->
+            <section class="profile-card profile-overview">
+
+                <div class="profile-avatar" id="profileAvatar">
+                    F
+                </div>
+
+                <div class="profile-overview-info">
+                    <h2 id="profileDisplayName">Loading...</h2>
+                    <p id="profileDisplayEmail">Loading...</p>
+                    <span class="role-badge" id="profileRole">
+                        FINANCE
+                    </span>
+                </div>
+
+                <button id="editProfileButton" class="edit-profile-button">
+                    Edit Profile
+                </button>
+
+            </section>
+
+            <!-- Personal Information -->
+            <section class="profile-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>View and update your personal details.</p>
+                    </div>
+                </div>
+
+                <form id="profileForm">
+
+                    <div class="profile-form-grid">
+
+                        <div class="form-group">
+                            <label for="profileName">Full Name</label>
+
+                            <input
+                                    type="text"
+                                    id="profileName"
+                                    placeholder="Enter your full name"
+                                    maxlength="100"
+                                    disabled
+                                    required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileEmail">Email Address</label>
+
+                            <input
+                                    type="email"
+                                    id="profileEmail"
+                                    disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileUserId">User ID</label>
+
+                            <input
+                                    type="text"
+                                    id="profileUserId"
+                                    disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileRoleInput">Account Role</label>
+
+                            <input
+                                    type="text"
+                                    id="profileRoleInput"
+                                    disabled>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions" id="profileFormActions" hidden>
+
+                        <button
+                                type="submit"
+                                id="saveProfileButton"
+                                class="primary-button">
+                            Save Changes
+                        </button>
+
+                        <button
+                                type="button"
+                                id="cancelProfileButton"
+                                class="secondary-button">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p id="profileMessage" class="form-message" role="status"></p>
+
+            </section>
+
+            <!-- Account Security -->
+            <section class="profile-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Account Security</h2>
+                        <p>Change your account password securely.</p>
+                    </div>
+                </div>
+
+                <form id="passwordForm">
+
+                    <div class="password-form-grid">
+
+                        <div class="form-group">
+                            <label for="currentPassword">
+                                Current Password
+                            </label>
+
+                            <input
+                                    type="password"
+                                    id="currentPassword"
+                                    placeholder="Enter current password"
+                                    autocomplete="current-password">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newPassword">
+                                New Password
+                            </label>
+
+                            <input
+                                    type="password"
+                                    id="newPassword"
+                                    placeholder="Enter new password"
+                                    minlength="8"
+                                    autocomplete="new-password">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">
+                                Confirm New Password
+                            </label>
+
+                            <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    placeholder="Confirm new password"
+                                    minlength="8"
+                                    autocomplete="new-password">
+                        </div>
+
+                    </div>
+
+                    <div class="password-actions">
+
+                        <button
+                                type="submit"
+                                id="changePasswordButton"
+                                class="primary-button">
+                            Change Password
+                        </button>
+
+                        <button
+                                type="button"
+                                id="clearPasswordButton"
+                                class="secondary-button">
+                            Clear
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p id="passwordMessage" class="form-message" role="status"></p>
+
+            </section>
+
+            <!-- Account Information -->
+            <section class="profile-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Account Information</h2>
+                        <p>Information about your BPMS account.</p>
+                    </div>
+                </div>
+
+                <div class="account-information-grid">
+
+                    <div class="account-info-item">
+                        <label>Account Created</label>
+                        <p id="accountCreatedAt">—</p>
+                    </div>
+
+                    <div class="account-info-item">
+                        <label>Last Updated</label>
+                        <p id="accountUpdatedAt">—</p>
+                    </div>
+
+                    <div class="account-info-item">
+                        <label>Account Status</label>
+                        <p class="account-status">Active</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="page-footer">
+
+            <div class="footer-left">
+                <span class="footer-brand">BPMS</span>
+                <span class="footer-description">
+                    Business Process Management System
+                </span>
+            </div>
+
+            <div class="footer-right">
+                © 2026 BPMS. All rights reserved.
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Toast -->
+<div id="toastNotification" class="toast-notification">
+    <span id="toastMessage"></span>
+</div>
+
+<script src="../../js/finance/profile.js"></script>
+
+</body>
+</html>

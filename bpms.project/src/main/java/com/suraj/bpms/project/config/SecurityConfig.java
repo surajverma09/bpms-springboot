@@ -76,7 +76,11 @@ public class SecurityConfig {
                                 "/api/registration",
                                 "/api/registration/verify-otp", "/login.css", "/login.html", "/login.js").permitAll()
 
+                        .requestMatchers("/api/users/my-profile").authenticated()
+
                         .requestMatchers("/api/users", "/api/users/**").hasRole("ADMIN")
+
+                        .requestMatchers(HttpMethod.GET, "/api/roles", "/api/roles/**").hasAnyRole("MANAGER", "ADMIN")
 
                         .requestMatchers("/api/roles", "/api/roles/**").hasRole("ADMIN")
 
@@ -84,7 +88,7 @@ public class SecurityConfig {
                                 "/api/process-definition/**").hasAnyRole("ADMIN", "MANAGER")
 
                         .requestMatchers(HttpMethod.GET, "/api/process-definition",
-                                "/api/process-definition/**").hasAnyRole("ADMIN", "MANAGER", "HR", "FINANCE")
+                                "/api/process-definition/**").hasAnyRole("ADMIN", "MANAGER", "HR", "FINANCE", "EMPLOYEE")
 
                         .requestMatchers(HttpMethod.POST, "/api/process-instance",
                                 "/api/process-instance/**" ).hasAnyRole("ADMIN", "MANAGER", "HR", "FINANCE","EMPLOYEE")
@@ -93,10 +97,10 @@ public class SecurityConfig {
                                 "/api/process-instance/**").hasAnyRole("ADMIN", "MANAGER", "HR", "FINANCE", "EMPLOYEE")
 
                         .requestMatchers(HttpMethod.GET, "/api/process-step",
-                                "/api/process-step/**").hasAnyRole("ADMIN", "MANAGER", "HR", "FINANCE")
+                                "/api/process-step/**").hasAnyRole("ADMIN", "MANAGER", "HR", "FINANCE", "EMPLOYEE")
 
                         .requestMatchers(HttpMethod.POST, "/api/process-step",
-                                "/api/process-step/**").hasAnyRole("ADMIN")
+                                "/api/process-step/**").hasAnyRole("ADMIN", "MANAGER")
 
                         .requestMatchers("/api/audit-log", "/api/audit-log/**")
                         .hasRole("ADMIN")
@@ -136,24 +140,22 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        // Allow our frontend
         configuration.setAllowedOrigins(
                 List.of("http://localhost:63342")
         );
 
-        // Allowed HTTP methods
         configuration.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
         );
 
-        // Allowed request headers
+
         configuration.setAllowedHeaders(
                 List.of("*")
         );
 
         configuration.setAllowCredentials(false);
 
-        // Cache preflight response
+
         configuration.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source =

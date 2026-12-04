@@ -1,0 +1,133 @@
+
+/* Approval Section */
+
+.approval-description {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+#approvalSection label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 9px;
+}
+
+#taskComment {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce2ea;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#taskComment:focus {
+    border-color: #2563eb;
+}
+
+/* Approval Buttons */
+
+.approval-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.approve-button,
+.reject-button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.approve-button {
+    background: #15803d;
+    color: white;
+}
+
+.approve-button:hover {
+    background: #166534;
+}
+
+.reject-button {
+    background: #dc2626;
+    color: white;
+}
+
+.reject-button:hover {
+    background: #b91c1c;
+}
+
+.approve-button:disabled,
+.reject-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Task Messages */
+
+#taskMessage {
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* Toast Notification */
+
+.toast-notification {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #ffffff;
+    color: #263445;
+    padding: 15px 22px;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    border-radius: 7px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    font-size: 13px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.toast-notification.success {
+    border-left-color: #16a34a;
+}
+
+.toast-notification.error {
+    border-left-color: #dc2626;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    .approval-actions {
+        flex-direction: column;
+    }
+
+    .approve-button,
+    .reject-button {
+        width: 100%;
+    }
+
+    .toast-notification {
+        left: 15px;
+        right: 15px;
+    }
+}

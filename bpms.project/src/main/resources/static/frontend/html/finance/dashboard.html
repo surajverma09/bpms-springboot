@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BPMS | Finance Dashboard</title>
+
+    <link rel="stylesheet" href="../../css/admin/admin/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BPMS</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link active">
+                Dashboard
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                My Tasks
+            </a>
+
+            <a href="process-instances.html" class="nav-link">
+                My Workflows
+            </a>
+
+            <a href="profile.html" class="nav-link">
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div>
+                <h2>Finance Dashboard</h2>
+                <p>Business Process Management System</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-icon">F</div>
+
+                <div>
+                    <h4 id="userName">Finance</h4>
+                    <span>FINANCE</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <h2>Welcome back, <span id="welcomeName">Finance</span>!</h2>
+
+            <p>
+                Here's an overview of your assigned tasks and workflow activities.
+            </p>
+
+        </section>
+
+        <!-- Overview Cards -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <h3>My Assigned Tasks</h3>
+                <p id="assignedTasks">--</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Approvals</h3>
+                <p id="pendingApprovals">--</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Active Workflows</h3>
+                <p id="activeWorkflows">--</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed Tasks</h3>
+                <p id="completedTasks">--</p>
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+
+            <h3>Quick Actions</h3>
+
+            <div class="action-buttons">
+
+                <button id="viewTasks">
+                    View My Tasks
+                </button>
+
+                <button id="viewWorkflows">
+                    View Workflows
+                </button>
+
+                <button id="viewProfile">
+                    View My Profile
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../../js/finance/dashboard.js"></script>
+
+</body>
+</html>

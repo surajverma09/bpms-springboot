@@ -1,10 +1,12 @@
 package com.suraj.bpms.project.service;
 
 import com.suraj.bpms.project.dto.user.UserCreateDTO;
+import com.suraj.bpms.project.dto.user.UserProfileUpdateDTO;
 import com.suraj.bpms.project.dto.user.UserResponseDTO;
 import com.suraj.bpms.project.dto.user.UserUpdateDTO;
 import com.suraj.bpms.project.entity.Role;
 import com.suraj.bpms.project.entity.User;
+import com.suraj.bpms.project.exception.IncorrectPasswordException;
 import com.suraj.bpms.project.exception.RoleNotFoundException;
 import com.suraj.bpms.project.exception.UserNotFoundException;
 import com.suraj.bpms.project.mapper.UserMapper;
@@ -41,13 +43,25 @@ public class UserService {
 
     public List<UserResponseDTO> getAllUsers() {
         return userRepository.findByIsDeletedFalse()
-                .stream().map(userMapper::toResponseDTO).toList();
+                .stream()
+                .map(userMapper::toResponseDTO)
+                .toList();
     }
 
     public UserResponseDTO getUserById(Long id) {
 
         User user = userRepository.findByIdAndIsDeletedFalse(id)
-                .orElseThrow(() -> new UserNotFoundException("User Not Found"));
+                .orElseThrow(() -> new UserNotFoundException("User Not Found with this id : " + id));
+
+        return userMapper.toResponseDTO(user);
+    }
+
+    public UserResponseDTO getUserByEmailId(String email){
+
+        User user = userRepository.findByEmailAndIsDeletedFalse(email)
+                .orElseThrow(()-> new UserNotFoundException
+                        ("User not found with this email id : " + email ));
+
 
         return userMapper.toResponseDTO(user);
     }
@@ -74,5 +88,29 @@ public class UserService {
 
         user.setIsDeleted(true);
         userRepository.save(user);
+    }
+
+    public UserResponseDTO updateUserProfile(UserProfileUpdateDTO profileDTO,
+                                             String email){
+
+        User user = userRepository.findByEmailAndIsDeletedFalse(email)
+                .orElseThrow(()-> new UserNotFoundException("User not found with this email id " + email));
+
+        user.setName(profileDTO.getName());
+
+        if(profileDTO.getNewPassword() != null && !profileDTO.getNewPassword().isBlank()){
+            if(profileDTO.getCurrentPassword() == null || !passwordEncoder.matches(
+                    profileDTO.getCurrentPassword(),
+                    user.getPassword())){
+
+                throw new IncorrectPasswordException("Invalid current password!");
+            }
+            user.setPassword(passwordEncoder.encode(profileDTO.getNewPassword()));
+        }
+
+
+        User savedUser = userRepository.save(user);
+
+        return userMapper.toResponseDTO(savedUser);
     }
 }

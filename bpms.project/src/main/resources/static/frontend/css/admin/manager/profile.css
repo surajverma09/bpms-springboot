@@ -1,0 +1,369 @@
+
+/* =================================
+   MANAGER PROFILE
+================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 40px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.profile-header {
+    margin-bottom: 25px;
+}
+
+.profile-header h1 {
+    font-size: 25px;
+    color: #263445;
+    margin-bottom: 6px;
+}
+
+.profile-header p {
+    font-size: 13px;
+    color: #8792a2;
+}
+
+/* Profile Container */
+
+.profile-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Profile Cards */
+
+.profile-card {
+    background: white;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+/* Profile Overview */
+
+.profile-overview {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-avatar {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    border-radius: 50%;
+    background: #eaf2ff;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.profile-overview-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-overview-info h2 {
+    font-size: 19px;
+    color: #263445;
+    margin-bottom: 5px;
+}
+
+.profile-overview-info p {
+    font-size: 13px;
+    color: #8792a2;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 5px 11px;
+    background: #eaf2ff;
+    color: #2563eb;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Section Header */
+
+.section-header {
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    font-size: 17px;
+    color: #263445;
+    margin-bottom: 6px;
+}
+
+.section-header p {
+    font-size: 13px;
+    color: #8792a2;
+}
+
+/* Form Grid */
+
+.profile-form-grid,
+.password-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label,
+.account-info-item label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #dce5ef;
+    border-radius: 7px;
+    outline: none;
+    color: #263445;
+    font-size: 13px;
+    background: #ffffff;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: #2563eb;
+}
+
+.form-group input:disabled {
+    background: #f8fafc;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* Buttons */
+
+.primary-button,
+.secondary-button,
+.edit-profile-button {
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.primary-button {
+    background: #1c4f85;
+    color: white;
+    border: 1px solid #1c4f85;
+}
+
+.primary-button:hover {
+    background: #153d69;
+}
+
+.secondary-button {
+    background: white;
+    color: #475569;
+    border: 1px solid #dce5ef;
+}
+
+.secondary-button:hover {
+    background: #f1f5f9;
+}
+
+.edit-profile-button {
+    background: #eaf2ff;
+    color: #2563eb;
+    border: 1px solid #d5e4ff;
+}
+
+.edit-profile-button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.primary-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Form Actions */
+
+.form-actions,
+.password-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.form-actions[hidden] {
+    display: none;
+}
+
+/* Messages */
+
+.form-message {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.form-message.success {
+    color: #15803d;
+}
+
+.form-message.error {
+    color: #dc2626;
+}
+
+/* Account Information */
+
+.account-information-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.account-info-item p {
+    margin-top: 9px;
+    color: #263445;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.account-status {
+    color: #15803d !important;
+}
+
+/* Footer */
+
+.page-footer {
+    margin-top: auto;
+    padding: 22px 0 8px;
+    border-top: 1px solid #e5eaf1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    color: #8792a2;
+    font-size: 12px;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-brand {
+    color: #183452;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.footer-description {
+    padding-left: 10px;
+    border-left: 1px solid #dce3ec;
+}
+
+.footer-right {
+    font-size: 12px;
+}
+
+/* Toast */
+
+.toast-notification {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: white;
+    color: #1e293b;
+    padding: 14px 22px;
+    border: 1px solid #dce5ef;
+    border-left: 4px solid #1c4f85;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s ease;
+    z-index: 2000;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.toast-notification.error {
+    border-left-color: #dc2626;
+}
+
+.toast-notification.success {
+    border-left-color: #16a34a;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .main-content {
+        padding: 25px;
+    }
+
+    .account-information-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .main-content {
+        padding: 18px;
+    }
+
+    .profile-overview {
+        flex-wrap: wrap;
+    }
+
+    .edit-profile-button {
+        width: 100%;
+    }
+
+    .profile-form-grid,
+    .password-form-grid,
+    .account-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .page-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-left {
+        flex-wrap: wrap;
+    }
+}

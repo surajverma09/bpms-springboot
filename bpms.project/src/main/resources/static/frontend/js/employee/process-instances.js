@@ -5,69 +5,56 @@ const token = sessionStorage.getItem("authToken");
 const userRole = sessionStorage.getItem("userRole");
 const userName = sessionStorage.getItem("userName");
 
-// ADMIN access only
-if (!token || userRole !== "ADMIN") {
+// Employee access check
+if (!token || userRole !== "EMPLOYEE") {
     sessionStorage.clear();
     window.location.href = "../login.html";
 }
 
-// Profile
-document.getElementById("adminName").textContent =
-    userName || "Admin";
+// Employee Profile
+const employeeNameElement = document.getElementById("employeeName");
+
+if (employeeNameElement) {
+    employeeNameElement.textContent = userName || "Employee";
+}
+
+const profileIcon = document.querySelector(".profile-icon");
+
+if (profileIcon) {
+    profileIcon.textContent =
+        (userName || "Employee").charAt(0).toUpperCase();
+}
 
 // DOM Elements
-const instanceTableBody =
-    document.getElementById("instanceTableBody");
+const instanceTableBody = document.getElementById("instanceTableBody");
+const searchInstance = document.getElementById("searchInstance");
+const statusFilter = document.getElementById("statusFilter");
 
-const searchInstance =
-    document.getElementById("searchInstance");
+const startProcessModal = document.getElementById("startProcessModal");
+const startProcessButton = document.getElementById("startProcessButton");
+const cancelProcessButton = document.getElementById("cancelProcessButton");
 
-const statusFilter =
-    document.getElementById("statusFilter");
+const startProcessForm = document.getElementById("startProcessForm");
+const processDefinition = document.getElementById("processDefinition");
+const requestData = document.getElementById("requestData");
 
-const startProcessModal =
-    document.getElementById("startProcessModal");
-
-const startProcessButton =
-    document.getElementById("startProcessButton");
-
-const cancelProcessButton =
-    document.getElementById("cancelProcessButton");
-
-const startProcessForm =
-    document.getElementById("startProcessForm");
-
-const processDefinition =
-    document.getElementById("processDefinition");
-
-const requestData =
-    document.getElementById("requestData");
-
-const instanceMessage =
-    document.getElementById("instanceMessage");
-
-const formMessage =
-    document.getElementById("formMessage");
-
-const submitProcessButton =
-    document.getElementById("submitProcessButton");
+const instanceMessage = document.getElementById("instanceMessage");
+const formMessage = document.getElementById("formMessage");
+const submitProcessButton = document.getElementById("submitProcessButton");
 
 let allInstances = [];
 
 // API Request Helper
 async function apiRequest(endpoint, options = {}) {
 
-    const response = await fetch(
-        `${API_BASE_URL}${endpoint}`,
-        {
-            ...options,
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}`,
-                ...options.headers
-            }
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
+            ...options.headers
         }
-    );
+    });
 
     if (response.status === 401 || response.status === 403) {
         throw new Error(
@@ -79,7 +66,17 @@ async function apiRequest(endpoint, options = {}) {
 
     if (!response.ok) {
         const errorText = await response.text();
-        throw new Error(errorText || "Something went wrong.");
+
+        let errorMessage = errorText;
+
+        try {
+            const errorData = JSON.parse(errorText);
+            errorMessage = errorData.message || errorData.error || errorText;
+        } catch (error) {
+            // Keep original response text
+        }
+
+        throw new Error(errorMessage || "Something went wrong.");
     }
 
     if (response.status === 204) {
@@ -89,7 +86,7 @@ async function apiRequest(endpoint, options = {}) {
     return response.json();
 }
 
-// Load Process Instances
+// Load Employee Process Instances
 async function loadInstances() {
 
     try {
@@ -100,9 +97,7 @@ async function loadInstances() {
             "/api/process-instance"
         );
 
-        allInstances = Array.isArray(instances)
-            ? instances
-            : [];
+        allInstances = Array.isArray(instances) ? instances : [];
 
         renderInstances(allInstances);
         updateStatistics(allInstances);
@@ -110,6 +105,8 @@ async function loadInstances() {
         instanceMessage.textContent = "";
 
     } catch (error) {
+
+        console.error("Employee workflow loading error:", error);
 
         instanceMessage.textContent = error.message;
     }
@@ -156,24 +153,19 @@ function renderInstances(instances) {
 
         // Status
         const statusCell = document.createElement("td");
-
         const statusBadge = document.createElement("span");
 
-        const status = String(instance.status || "UNKNOWN")
-            .toUpperCase();
+        const status = String(instance.status || "UNKNOWN").toUpperCase();
 
         statusBadge.textContent = status.replaceAll("_", " ");
-
         statusBadge.className =
             `status-badge ${getStatusClass(status)}`;
 
         statusCell.appendChild(statusBadge);
         row.appendChild(statusCell);
 
-        // Actions - Details page will be implemented later
+        // View Details
         const actionCell = document.createElement("td");
-
-
         const viewButton = document.createElement("button");
 
         viewButton.textContent = "View";
@@ -195,7 +187,6 @@ function renderInstances(instances) {
 function getStatusClass(status) {
 
     const statusClasses = {
-
         PENDING: "status-pending",
         IN_PROGRESS: "status-in-progress",
         RUNNING: "status-in-progress",
@@ -219,7 +210,7 @@ function formatDate(dateValue) {
         return "—";
     }
 
-    return date.toLocaleString();
+    return date.toLocaleString("en-IN");
 }
 
 // Update Statistics
@@ -249,11 +240,8 @@ function updateStatistics(instances) {
 // Search and Status Filtering
 function applyFilters() {
 
-    const searchValue =
-        searchInstance.value.trim().toLowerCase();
-
-    const selectedStatus =
-        statusFilter.value.toUpperCase();
+    const searchValue = searchInstance.value.trim().toLowerCase();
+    const selectedStatus = statusFilter.value.toUpperCase();
 
     const filteredInstances = allInstances.filter(instance => {
 
@@ -274,7 +262,6 @@ function applyFilters() {
 }
 
 searchInstance.addEventListener("input", applyFilters);
-
 statusFilter.addEventListener("change", applyFilters);
 
 // Load Process Definitions
@@ -282,7 +269,7 @@ async function loadProcessDefinitions() {
 
     try {
 
-        formMessage.textContent = "";
+        formMessage.textContent = "Loading available processes...";
 
         const definitions = await apiRequest(
             "/api/process-definition"
@@ -311,9 +298,16 @@ async function loadProcessDefinitions() {
             processDefinition.appendChild(option);
         });
 
+        formMessage.textContent = "";
+
     } catch (error) {
 
-        formMessage.textContent = error.message;
+        console.error("Process definition loading error:", error);
+
+        formMessage.textContent =
+            error.message === "You are not authorized to perform this action."
+                ? "Your Employee role currently does not have permission to view available process definitions. Please contact the administrator."
+                : error.message;
     }
 }
 
@@ -321,7 +315,6 @@ async function loadProcessDefinitions() {
 startProcessButton.addEventListener("click", async () => {
 
     startProcessForm.reset();
-
     formMessage.textContent = "";
 
     startProcessModal.style.display = "flex";
@@ -335,14 +328,10 @@ function closeProcessModal() {
     startProcessModal.style.display = "none";
 
     startProcessForm.reset();
-
     formMessage.textContent = "";
 }
 
-cancelProcessButton.addEventListener(
-    "click",
-    closeProcessModal
-);
+cancelProcessButton.addEventListener("click", closeProcessModal);
 
 // Close modal when clicking outside
 startProcessModal.addEventListener("click", event => {
@@ -370,7 +359,6 @@ startProcessForm.addEventListener("submit", async event => {
     }
 
     let parsedRequestData = {};
-
     const rawData = requestData.value.trim();
 
     // Validate optional JSON
@@ -403,7 +391,6 @@ startProcessForm.addEventListener("submit", async event => {
     try {
 
         submitProcessButton.disabled = true;
-
         submitProcessButton.textContent = "Starting...";
 
         // Create Process Instance
@@ -411,7 +398,6 @@ startProcessForm.addEventListener("submit", async event => {
             `/api/process-instance/${encodeURIComponent(definitionId)}`,
             {
                 method: "POST",
-
                 body: JSON.stringify({
                     requestData: parsedRequestData
                 })
@@ -423,13 +409,10 @@ startProcessForm.addEventListener("submit", async event => {
         instanceMessage.textContent =
             "Process instance created successfully.";
 
-        // Refresh table and statistics
         await loadInstances();
 
         setTimeout(() => {
-
             instanceMessage.textContent = "";
-
         }, 3000);
 
     } catch (error) {
@@ -439,21 +422,16 @@ startProcessForm.addEventListener("submit", async event => {
     } finally {
 
         submitProcessButton.disabled = false;
-
         submitProcessButton.textContent = "Start Process";
     }
 });
 
 // Logout
-document.getElementById("logoutButton").addEventListener(
-    "click",
-    () => {
+document.getElementById("logoutButton").addEventListener("click", () => {
 
-        sessionStorage.clear();
-
-        window.location.href = "../login.html";
-    }
-);
+    sessionStorage.clear();
+    window.location.href = "../login.html";
+});
 
 // Initial Page Load
 loadInstances();

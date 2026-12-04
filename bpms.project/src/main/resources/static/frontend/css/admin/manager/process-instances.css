@@ -1,0 +1,434 @@
+
+/* =================================
+   PROCESS INSTANCE MANAGEMENT
+================================= */
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    min-width: 0;
+}
+
+/* Header */
+
+.top-header {
+    margin-bottom: 30px;
+}
+
+.top-header h1 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.top-header p {
+    color: #8792a2;
+    font-size: 13px;
+}
+
+/* Statistics */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Toolbar */
+
+.instance-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    flex: 1;
+}
+
+.search-box input,
+.filter-box select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce5ef;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+    outline: none;
+}
+
+.search-box input:focus,
+.filter-box select:focus {
+    border-color: #2563eb;
+}
+
+.filter-box {
+    width: 180px;
+}
+
+/* Start Process Button */
+
+#startProcessButton,
+#submitProcessButton {
+    padding: 12px 18px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+#startProcessButton:hover,
+#submitProcessButton:hover {
+    background: #1d4ed8;
+}
+
+#submitProcessButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Messages */
+
+#instanceMessage,
+#formMessage {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* =================================
+   INSTANCES TABLE
+================================= */
+
+.instances-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #e8edf3;
+    border-radius: 9px;
+}
+
+.instances-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.instances-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 16px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.instances-table td {
+    padding: 15px 16px;
+    font-size: 13px;
+    color: #334155;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.instances-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.instances-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Status Badges */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-in-progress {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* =================================
+   START PROCESS MODAL
+================================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.55);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    padding: 28px;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.modal-content h2 {
+    font-size: 21px;
+    color: #263445;
+    margin-bottom: 22px;
+}
+
+.modal-content label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.modal-content select,
+.modal-content textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce5ef;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    outline: none;
+}
+
+.modal-content select:focus,
+.modal-content textarea:focus {
+    border-color: #2563eb;
+}
+
+.modal-content textarea {
+    min-height: 140px;
+    resize: vertical;
+    font-family: monospace;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+#cancelProcessButton {
+    padding: 12px 18px;
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#cancelProcessButton:hover {
+    background: #cbd5e1;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1000px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .instance-toolbar {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 650px) {
+    .main-content {
+        padding: 20px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .instance-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-box {
+        width: 100%;
+    }
+
+    #startProcessButton {
+        width: 100%;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+}
+
+/* Sidebar Footer and Logout */
+
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: #142b4a;
+    color: white;
+    padding: 25px 18px;
+
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    width: 100%;
+    padding-top: 20px;
+}
+
+.logout-button {
+    width: 100%;
+    display: block;
+    padding: 13px;
+    background: #294768;
+    border: none;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: center;
+}
+
+.logout-button:hover {
+    background: #3a5879;
+}
+
+
+.logout-button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    background: #294768;
+    border: none;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+}
+
+.logout-button:hover {
+    background: #3a5879;
+}
+
+
+/* Direct Status Dropdown Styling */
+
+#statusFilter {
+    width: 165px !important;
+    height: 42px !important;
+    padding: 0 32px 0 12px !important;
+
+    background-color: #ffffff !important;
+    color: #334155 !important;
+
+    border: 1px solid #dce5ef !important;
+    border-radius: 7px !important;
+
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+
+    cursor: pointer;
+    outline: none;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+}
+
+#statusFilter:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* View Instance Button */
+
+.view-instance-button {
+    padding: 7px 15px;
+    background: #eaf2ff;
+    color: #2563eb;
+    border: 1px solid #d5e4ff;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.view-instance-button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.view-instance-button {
+    display: inline-block;
+    padding: 7px 16px;
+    background: #eaf2ff;
+    color: #2563eb;
+    border: 1px solid #d5e4ff;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.view-instance-button:hover {
+    background: #2563eb;
+    color: white;
+}

@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Task Details | BPMS</title>
+
+    <link rel="stylesheet" href="../../css/admin/admin/dashboard.css">
+    <link rel="stylesheet" href="../../css/admin/admin/task-detail.css">
+    <link rel="stylesheet" href="../../css/admin/manager/task-detail.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BPMS</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="tasks.html" class="nav-link active">My Tasks</a>
+
+            <a href="processes.html" class="nav-link">Process Management</a>
+            <a href="process-instances.html" class="nav-link">My Workflows</a>
+<!--            <a href="task-history.html" class="nav-link">Task History</a>-->
+
+            <a href="profile.html" class="nav-link">My Profile</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div>
+                <h1>Task Details</h1>
+                <p>Review and process your assigned workflow task.</p>
+            </div>
+
+            <div class="task-header-actions">
+
+                <button id="backButton" class="back-button">
+                    ← Back to Tasks
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Basic Information -->
+        <section class="detail-card">
+
+            <h2>Basic Information</h2>
+
+            <div class="task-info-grid">
+
+                <div class="detail-item">
+                    <label>Task ID</label>
+                    <p id="taskId">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Process Instance ID</label>
+                    <p id="processInstanceId">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Process Step</label>
+                    <p id="processStepName">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Assigned To</label>
+                    <p id="assignedTo">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Current Status</label>
+                    <p id="taskStatus">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Created At</label>
+                    <p id="createdAt">Loading...</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Completed At</label>
+                    <p id="completedAt">Loading...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Approval Actions -->
+        <section class="detail-card" id="approvalSection">
+
+            <h2>Task Decision</h2>
+
+            <p class="approval-description">
+                Review this task and submit your decision.
+            </p>
+
+            <label for="taskComment">Comment</label>
+
+            <textarea
+                    id="taskComment"
+                    placeholder="Enter your approval or rejection comment..."
+                    maxlength="200"
+                    rows="4"
+            ></textarea>
+
+            <div class="approval-actions">
+
+                <button id="approveButton" class="approve-button">
+                    Approve Task
+                </button>
+
+                <button id="rejectButton" class="reject-button">
+                    Reject Task
+                </button>
+
+            </div>
+
+        </section>
+
+        <p id="taskMessage"></p>
+
+        <!-- Action History -->
+        <section class="detail-card action-history-card">
+
+            <div class="action-history-header">
+
+                <div>
+                    <h2>Action History</h2>
+                    <p>Track approval and rejection activities for this task.</p>
+                </div>
+
+            </div>
+
+            <p id="actionHistoryMessage"></p>
+
+            <div id="actionHistoryTimeline"
+                 class="action-history-timeline">
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Toast -->
+<div id="toastNotification" class="toast-notification">
+    <span id="toastMessage"></span>
+</div>
+
+<script src="../../js/manager/task-detail.js"></script>
+
+</body>
+</html>
