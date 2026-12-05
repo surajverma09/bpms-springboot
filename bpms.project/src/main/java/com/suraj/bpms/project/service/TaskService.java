@@ -115,8 +115,8 @@ public class TaskService {
             throw new InvalidTaskActionException("Task action can't be null");
         }
 
-        if(comment.isEmpty()){
-            throw new IllegalArgumentException("Comment can't be empty");
+        if (comment == null || comment.isBlank()) {
+            throw new IllegalArgumentException("Comment is required");
         }
 
         Task task = taskRepository.findByIdForUpdate(taskId)

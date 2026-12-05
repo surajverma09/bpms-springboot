@@ -88,7 +88,7 @@ public class ProcessStepService {
 
         ProcessStep processStep = processStepMapper.toProcessStepEntity(processStepCreateDTO);
 
-        processStep.setStepName(processStep.getStepName().trim());
+        processStep.setStepName(stepName);
         processStep.setProcessDefinition(processDefinition);
 
         processStep.setAssignedRole(role);

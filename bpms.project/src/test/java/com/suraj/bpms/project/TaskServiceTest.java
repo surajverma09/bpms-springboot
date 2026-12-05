@@ -78,7 +78,7 @@ public class TaskServiceTest {
             assertThrows(
                     InvalidTaskStatusException.class,
                     ()->taskService.approveOrReject(
-                            21L,"hr@gmail.com", TaskActionType.APPROVE,null
+                            21L,"hr@gmail.com", TaskActionType.APPROVE,"Unit testing"
                     )
             );
         }
@@ -115,7 +115,7 @@ public class TaskServiceTest {
 
         assertThrows(UnauthorizedUserFoundException.class,
                 ()->taskService.approveOrReject
-                        (21L, "manager@gmail.com", TaskActionType.APPROVE, null));
+                        (21L, "manager@gmail.com", TaskActionType.APPROVE, "Unit testing"));
     }
 
     @Test //test -> 3
@@ -124,7 +124,7 @@ public class TaskServiceTest {
         when(taskRepository.findByIdForUpdate(99L)).thenReturn(Optional.empty());
 
         assertThrows(TaskNotFoundException.class,()-> taskService.approveOrReject
-                (99L, "hr@gmail.com", TaskActionType.APPROVE, null));
+                (99L, "hr@gmail.com", TaskActionType.APPROVE, "Unit testing"));
     }
 
     @Test //test -> 4
@@ -154,7 +154,7 @@ public class TaskServiceTest {
 //        when(taskRepository.findByIdForUpdate(21L)).thenReturn(Optional.of(task));
 
         assertThrows(InvalidTaskActionException.class,()->
-                taskService.approveOrReject(21L, "manager@gmail.com", null, null));
+                taskService.approveOrReject(21L, "manager@gmail.com", null, "Unit testing"));
     }
 
     @Test //test -> 5
@@ -190,7 +190,7 @@ public class TaskServiceTest {
         when(userRepository.findByIdAndIsDeletedFalse(10L)).thenReturn(Optional.of(user));
 
 
-        taskService.approveOrReject(21L, "manager@gmail.com", TaskActionType.REJECT, null);
+        taskService.approveOrReject(21L, "manager@gmail.com", TaskActionType.REJECT, "Unit testing");
 
         ArgumentCaptor<TaskAction> captor = ArgumentCaptor.forClass(TaskAction.class);
 
@@ -263,7 +263,7 @@ public class TaskServiceTest {
                         (processDefinition.getId(),processStep.getStepOrder()))
                 .thenReturn(Optional.empty());
 
-        taskService.approveOrReject(21L, "manager@gmail.com", TaskActionType.APPROVE, null);
+        taskService.approveOrReject(21L, "manager@gmail.com", TaskActionType.APPROVE, "Unit testing");
 
         ArgumentCaptor<TaskAction> captor = ArgumentCaptor.forClass(TaskAction.class);
 
@@ -347,7 +347,7 @@ public class TaskServiceTest {
         when(taskRepository.countByAssignedToUserIdAndStatus(nextUser.getId(),"PENDING"))
                 .thenReturn(2L);
 
-        taskService.approveOrReject(21L, "manager@gmail.com", TaskActionType.APPROVE, null);
+        taskService.approveOrReject(21L, "manager@gmail.com", TaskActionType.APPROVE, "Unit testing");
 
         assertEquals("APPROVED", task.getStatus());
         assertEquals("RUNNING", processInstance.getStatus());
@@ -414,7 +414,7 @@ public class TaskServiceTest {
                 .thenReturn(List.of());
 
         assertThrows(NoEligibleUserIsFoundException.class, ()-> taskService
-                .approveOrReject(21L, "manager@gmail.com", TaskActionType.APPROVE, null));
+                .approveOrReject(21L, "manager@gmail.com", TaskActionType.APPROVE, "Unit testing"));
         assertEquals("PENDING", task.getStatus());
         assertEquals("RUNNING", processInstance.getStatus());
     }

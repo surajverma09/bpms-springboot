@@ -111,7 +111,7 @@ public class TaskTransactionIntegrationTest {
                 () -> taskService.approveOrReject(
                         taskId,
                         managerEmail,
-                        TaskActionType.APPROVE, null
+                        TaskActionType.APPROVE, "Unit testing"
                 )
         );
 
@@ -219,7 +219,7 @@ public class TaskTransactionIntegrationTest {
                         taskId,
                         managerEmail,
                         TaskActionType.APPROVE,
-                        null
+                        "Unit testing"
                 );
                 return "SUCCESS";
             }
