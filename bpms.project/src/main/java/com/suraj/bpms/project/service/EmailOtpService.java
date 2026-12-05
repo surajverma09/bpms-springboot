@@ -8,6 +8,7 @@ import com.suraj.bpms.project.exception.OtpSendLimitException;
 import com.suraj.bpms.project.repository.EmailOtpRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -63,13 +64,14 @@ public class EmailOtpService {
         }
     }
 
+    @Transactional
     public String createAndSaveOtp(String email){
 
         email = email.trim().toLowerCase(Locale.ROOT);
 
         LocalDateTime now = LocalDateTime.now();
 
-        Optional<EmailOtp> checkingEmail = emailOtpRepository.findByEmail(email);
+        Optional<EmailOtp> checkingEmail = emailOtpRepository.findByEmailForUpdate(email);
 
         EmailOtp emailOtp = checkingEmail
                 .orElseGet(EmailOtp::new);
@@ -117,13 +119,14 @@ public class EmailOtpService {
         return otp; //returns OTP
     }
 
+    @Transactional
     public void invalidateOtp(String email){
 
         email = email.trim().toLowerCase(Locale.ROOT);
 
         LocalDateTime now = LocalDateTime.now();
 
-        emailOtpRepository.findByEmail(email).ifPresent(
+        emailOtpRepository.findByEmailForUpdate(email).ifPresent(
                 otpRecord -> {otpRecord.setExpiresAt(
                         now.minusMinutes(1));
 
@@ -135,10 +138,9 @@ public class EmailOtpService {
     public void otpVerification(String email, String submittedOtp){
         email = email.trim().toLowerCase(Locale.ROOT);
 
-        Optional<EmailOtp> findRecord = emailOtpRepository.findByEmail(email);
-
-        EmailOtp emailOtp = findRecord.orElseThrow(()->
-                new IllegalArgumentException("No OTP request found for this email"));
+        EmailOtp emailOtp = emailOtpRepository.findByEmailForUpdate(email)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("No OTP request found for this email"));
 
         if(!LocalDateTime.now().isBefore(emailOtp.getExpiresAt())){
             throw new IllegalStateException("OTP has expired");

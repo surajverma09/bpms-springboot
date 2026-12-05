@@ -23,7 +23,7 @@ public class PendingRegistration {
 
     @NotBlank
     @Size(max = 30)
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     private String name;
 
     @NotBlank
@@ -34,7 +34,7 @@ public class PendingRegistration {
 
     @NotBlank
     @Size(max = 255)
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     private String passwordHash;
 
     @Column(nullable = false)

@@ -8,7 +8,7 @@ import java.util.List;
 public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
 
 
-    List<AuditLog> findAllByEntityTypeAndEntityId(String EntityType, Long EntityId);
+    List<AuditLog> findAllByEntityTypeAndEntityId(String entityType, Long entityId);
 
     List<AuditLog> findAllByUser_Role_Name(String roleName);
 }

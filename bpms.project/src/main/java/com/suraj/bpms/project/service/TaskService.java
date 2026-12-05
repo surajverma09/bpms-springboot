@@ -71,8 +71,7 @@ public class TaskService {
             return taskMapper.toTaskResponseDTO(task);
         }
     }
-
-    @Transactional
+    
     private void recordTaskAction(Task task, Long userId, TaskActionType actionType, String comment){
 
         User user = userRepository.findByIdAndIsDeletedFalse(userId)
@@ -88,7 +87,6 @@ public class TaskService {
     }
 
 
-    @Transactional
     private void recordAuditLog(
             Long userId,
             String action,
