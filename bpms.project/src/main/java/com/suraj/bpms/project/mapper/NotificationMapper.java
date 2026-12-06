@@ -18,7 +18,7 @@ public class NotificationMapper {
                 notification.getMessage(),
                 notification.getIsRead(),
                 notification.getCreatedAt(),
-                notification.getNotificationType()
+                notification.getNotificationType().name()
         );
     }
 

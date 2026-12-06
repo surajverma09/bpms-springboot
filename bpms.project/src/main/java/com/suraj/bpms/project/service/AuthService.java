@@ -4,15 +4,14 @@ import com.suraj.bpms.project.dto.user.UserLoginResponseDTO;
 import com.suraj.bpms.project.entity.User;
 import com.suraj.bpms.project.exception.UserNotFoundException;
 import com.suraj.bpms.project.repository.UserRepository;
-import lombok.AllArgsConstructor;
-import org.apache.catalina.Role;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class AuthService {
 
     private final AuthenticationManager authenticationManager;

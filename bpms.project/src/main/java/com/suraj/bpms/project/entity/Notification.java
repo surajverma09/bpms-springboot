@@ -1,6 +1,7 @@
 package com.suraj.bpms.project.entity;
 
 
+import com.suraj.bpms.project.enums.NotificationType;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -44,5 +45,6 @@ public class Notification {
     private Timestamp createdAt;
 
     @Column(name = "notification_type", nullable = false, length = 50)
-    private String notificationType;
+    @Enumerated(EnumType.STRING)
+    private NotificationType notificationType;
 }

@@ -82,8 +82,6 @@ public class SecurityConfig {
 
                         .requestMatchers(HttpMethod.GET, "/api/roles", "/api/roles/**").hasAnyRole("MANAGER", "ADMIN")
 
-                        .requestMatchers("/api/roles", "/api/roles/**").hasRole("ADMIN")
-
                         .requestMatchers(HttpMethod.POST,"/api/process-definition",
                                 "/api/process-definition/**").hasAnyRole("ADMIN", "MANAGER")
 
@@ -103,9 +101,6 @@ public class SecurityConfig {
                                 "/api/process-step/**").hasAnyRole("ADMIN", "MANAGER")
 
                         .requestMatchers("/api/audit-log", "/api/audit-log/**")
-                        .hasRole("ADMIN")
-
-                        .requestMatchers("/api/users" , "/api/users/**")
                         .hasRole("ADMIN")
 
                         .requestMatchers(HttpMethod.GET, "/api/task", "/api/task/**")

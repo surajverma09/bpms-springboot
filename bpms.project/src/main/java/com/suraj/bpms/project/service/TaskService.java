@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.suraj.bpms.project.entity.TaskAction;
 import com.suraj.bpms.project.repository.TaskActionRepository;
 import com.suraj.bpms.project.dto.auditlog.AuditLogCreateDTO;
+import com.suraj.bpms.project.enums.NotificationType;
 
 import java.util.List;
 import java.util.Optional;
@@ -27,6 +28,7 @@ public class TaskService {
     private final ProcessStepRepository processStepRepository;
     private final TaskActionRepository taskActionRepository;
     private final AuditLogService auditLogService;
+    private final NotificationService notificationService;
     private static final String TASK_REJECTED = "TASK_REJECTED";
     private static final String TASK_APPROVED = "TASK_APPROVED";
     private static final String PROCESS_REJECTED = "PROCESS_INSTANCE_REJECTED";
@@ -164,6 +166,14 @@ public class TaskService {
 
             recordAuditLog(userId, PROCESS_REJECTED,"PROCESS_INSTANCE",
                     task.getProcessInstance().getId(), processDetails);
+
+            User processInitiator = task.getProcessInstance().getStartedBy();
+
+            notificationService.createNotification(
+                    processInitiator, task.getProcessInstance(), task,
+                    NotificationType.PROCESS_REJECTED, "Your process request '" + processName
+                    + "' has been rejected"
+            );
             
             return taskMapper.toTaskResponseDTO(task);
         }
@@ -195,6 +205,13 @@ public class TaskService {
                     task.getId(),taskDetails);
             recordAuditLog(userId, PROCESS_COMPLETED, "PROCESS_INSTANCE",
                     task.getProcessInstance().getId(),processDetails);
+
+            User processInitiator = task.getProcessInstance().getStartedBy();
+
+            notificationService.createNotification(
+                    processInitiator, task.getProcessInstance(), task, NotificationType.PROCESS_COMPLETED,
+                    "Your process request '" + processName + "' has been completed successfully."
+            );
 
             return taskMapper.toTaskResponseDTO(task);
         }
@@ -237,13 +254,22 @@ public class TaskService {
         task.setCompletedAt(Timestamp.from(
                 java.time.Instant.now()));
 
-        recordTaskAction(task, userId, typeAction, comment  );
+        recordTaskAction(task, userId, typeAction, comment);
+
 
         taskRepository.save(task);
         taskRepository.save(newTask);
 
         recordAuditLog(userId, TASK_APPROVED,"TASK",
                 task.getId(),taskDetails);
+
+        notificationService.createNotification(
+                selectedUser,
+                task.getProcessInstance(),
+                newTask,
+                NotificationType.TASK_ASSIGNED,
+                "You have received a new task for process: " + processName
+        );
 
         return taskMapper.toTaskResponseDTO(task);
     }
